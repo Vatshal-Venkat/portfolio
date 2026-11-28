@@ -456,6 +456,8 @@ const CATEGORY_COUNTS: Record<string, number> = ALL_SKILLS.reduce<Record<string,
   return acc;
 }, {});
 
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
 interface LitPath {
   path: number[];
   born: number;
@@ -505,6 +507,7 @@ export default function SpidermanWebSkills() {
   const hubOrbRef = useRef<HTMLDivElement>(null);
   const spiralOrbRef = useRef<HTMLDivElement>(null);
   const hubRef = useRef<HTMLButtonElement>(null);
+  const coordRef = useRef<HTMLSpanElement>(null);
   const labelRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const engineRef = useRef<Engine>({
     model: null,
@@ -538,6 +541,8 @@ export default function SpidermanWebSkills() {
   }, [hoveredId, activeCategory, activeSet]);
 
   const activeSkill = hoveredId ? SKILL_BY_ID[hoveredId] ?? null : null;
+  // Everything lit on the web for the hovered skill (links in both directions)
+  const connectedIds = hoveredId ? ALL_SKILLS.filter((s) => s.id !== hoveredId && activeSet.has(s.id)).map((s) => s.id) : [];
   const focus = hoveredId !== null || activeCategory !== "ALL";
 
   /* ─── Render loop ─────────────────────────────────────────────────────── */
@@ -875,6 +880,9 @@ export default function SpidermanWebSkills() {
     const eng = engineRef.current;
     if (!eng.introDone) return;
     const { x, y } = localPoint(e);
+    if (coordRef.current) {
+      coordRef.current.textContent = `X ${String(Math.round(x)).padStart(4, "0")} · Y ${String(Math.round(y)).padStart(4, "0")}`;
+    }
     const b = eng.brush;
     if (b.on) {
       b.vx = Math.max(-24, Math.min(24, x - b.x));
@@ -940,23 +948,16 @@ export default function SpidermanWebSkills() {
       <header className="sw-header">
         <div className="sw-title-wrap">
           <span className="sw-eyebrow">
-            <GiSpiderWeb aria-hidden /> Skill Web
+            <GiSpiderWeb aria-hidden /> Skill Web <span className="sw-eyebrow-sep">//</span>{" "}
+            <span className="sw-eyebrow-live">Interactive</span>
           </span>
-          <h3 className="sw-title">Everything I build with, woven together.</h3>
+          <h3 className="sw-title">
+            Everything I build with, <em>woven together.</em>
+          </h3>
           <p className="sw-sub">
             Hover a glowing knot to trace its connections through the silk. Click a thread to pluck it.
           </p>
         </div>
-        <dl className="sw-stats">
-          <div>
-            <dt>Skills</dt>
-            <dd>{ALL_SKILLS.length}</dd>
-          </div>
-          <div>
-            <dt>Domains</dt>
-            <dd>{CATEGORIES.length - 1}</dd>
-          </div>
-        </dl>
       </header>
 
       <nav className="sw-filters" aria-label="Filter skills by domain">
@@ -989,6 +990,29 @@ export default function SpidermanWebSkills() {
       >
         <canvas ref={canvasRef} className="sw-canvas" aria-hidden />
         <canvas ref={topCanvasRef} className="sw-canvas sw-canvas-top" aria-hidden />
+
+        {/* Viewfinder HUD */}
+        <div className={`sw-hud${introDone ? " is-ready" : ""}`} aria-hidden>
+          <span className="sw-corner sw-corner-tl" />
+          <span className="sw-corner sw-corner-tr" />
+          <span className="sw-corner sw-corner-bl" />
+          <span className="sw-corner sw-corner-br" />
+          <div className="sw-readout">
+            <div className="sw-readout-row">
+              <span>Node</span>
+              <b className={activeSkill ? "is-on" : ""}>{activeSkill ? activeSkill.name : "— idle —"}</b>
+            </div>
+            <div className="sw-readout-row">
+              <span>Links</span>
+              <b>{hoveredId ? pad2(connectedIds.length) : "--"}</b>
+            </div>
+            <div className="sw-readout-row">
+              <span>Filter</span>
+              <b>{activeCategory === "ALL" ? "All" : activeCategory}</b>
+            </div>
+            <span ref={coordRef} className="sw-coords">X 0000 · Y 0000</span>
+          </div>
+        </div>
 
         <HairlineOverlay ref={overlayRef} width={vpSize.w} height={vpSize.h} />
 
@@ -1052,6 +1076,7 @@ export default function SpidermanWebSkills() {
 
         {activeSkill ? (
           <div className="sw-card" key={activeSkill.id} role="status">
+            <span className="sw-card-scan" aria-hidden />
             <div className="sw-card-head">
               <div className="sw-card-icon" aria-hidden>
                 {activeSkill.icon}
@@ -1060,13 +1085,15 @@ export default function SpidermanWebSkills() {
                 <span className="sw-card-cat">{activeSkill.category}</span>
                 <h4 className="sw-card-name">{activeSkill.name}</h4>
               </div>
+              <div className="sw-card-meta" aria-hidden>
+                <b>{pad2(connectedIds.length)}</b>
+                <span>links</span>
+              </div>
             </div>
             <p className="sw-card-desc">{activeSkill.description}</p>
             <div className="sw-card-links">
               <span className="sw-card-links-label">Connected</span>
-              {activeSkill.relatedIds
-                .filter((rid) => SKILL_BY_ID[rid])
-                .map((rid) => (
+              {connectedIds.map((rid) => (
                   <button key={rid} type="button" className="sw-chip" onClick={() => setHoveredId(rid)}>
                     {SKILL_BY_ID[rid].name}
                   </button>

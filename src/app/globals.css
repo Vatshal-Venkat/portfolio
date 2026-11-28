@@ -81,7 +81,7 @@ ul {
 }
 
 .section {
-  padding: var(--space-xl) 0;
+  padding-block: var(--space-xl);
   position: relative;
 }
 
