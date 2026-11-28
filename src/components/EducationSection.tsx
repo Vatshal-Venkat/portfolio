@@ -1,3 +1,14 @@
+import "./EducationSection.css";
+
+const CERTIFICATIONS: { name: string; issuer?: string; date: string }[] = [
+  { name: "DSA with Java", issuer: "Apna College", date: "11/2024" },
+  { name: "Power BI", date: "07/2023" },
+  { name: "Python", issuer: "IBM", date: "05/2023" },
+  { name: "C Programming", issuer: "Cisco Networking Academy", date: "04/2023" },
+];
+
+const HOBBIES = ["Dance", "Content Writing", "Poetry", "Cricket", "Nature Photography"];
+
 export default function EducationSection() {
   return (
     <div className="grid grid-cols-2 gap-lg mt-md">
@@ -45,37 +56,70 @@ export default function EducationSection() {
       </div>
 
       {/* Certifications */}
-      <div className="project-card">
-        <div className="project-meta">Credentials // Verified</div>
-        <h3 className="project-title text-gradient" style={{ marginBottom: '1.5rem' }}>Certifications</h3>
-        <ul className="project-bullet-list">
-          <li className="project-bullet-item"><strong>DSA with JAVA</strong> (Apna College - 11/2024)</li>
-          <li className="project-bullet-item"><strong>IBM Python</strong> (05/2023)</li>
-          <li className="project-bullet-item"><strong>CISCO Networking Academy C language</strong> (Cisco - 04/2023)</li>
-          <li className="project-bullet-item"><strong>PowerBI</strong> (07/2023)</li>
-        </ul>
+      <div className="project-card lux-card">
+        <span className="lux-watermark" aria-hidden="true">✓</span>
+
+        <div className="lux-head">
+          <div>
+            <div className="project-meta">Credentials // Verified</div>
+            <h3 className="project-title text-gradient">Certifications</h3>
+          </div>
+          <span className="lux-count">
+            <b>{String(CERTIFICATIONS.length).padStart(2, "0")}</b> / ISSUED
+          </span>
+        </div>
+
+        <ol className="cert-list">
+          {CERTIFICATIONS.map((cert, i) => (
+            <li key={cert.name} className="cert-row">
+              <span className="cert-index">{String(i + 1).padStart(2, "0")}</span>
+              <div className="cert-body">
+                <div className="cert-name">{cert.name}</div>
+                {cert.issuer && <div className="cert-issuer">{cert.issuer}</div>}
+              </div>
+              <span className="cert-date">{cert.date}</span>
+            </li>
+          ))}
+        </ol>
       </div>
 
       {/* Organizations & Hobbies */}
-      <div className="project-card">
-        <div className="project-meta">Life // Beyond Code</div>
-        <h3 className="project-title text-gradient" style={{ marginBottom: '1.5rem' }}>Organizations & Hobbies</h3>
+      <div className="project-card lux-card">
+        <span className="lux-watermark" aria-hidden="true">&amp;</span>
 
-        <div className="mb-md">
-          <p className="text-primary" style={{ fontWeight: 600 }}>TEDxVJIT</p>
-          <p className="text-secondary" style={{ fontSize: '0.95rem' }}>Core Team Member - Hospitality & Management</p>
+        <div className="lux-head">
+          <div>
+            <div className="project-meta">Life // Beyond Code</div>
+            <h3 className="project-title text-gradient">Organizations &amp; Hobbies</h3>
+          </div>
         </div>
 
-        <hr style={{ borderColor: 'var(--border-color)', opacity: 0.3, margin: '1rem 0' }} />
+        <div className="org-feature">
+          <div className="org-logo" aria-hidden="true">
+            <span>TED</span>x
+          </div>
+          <div className="org-info">
+            <div className="org-name">TEDxVJIT</div>
+            <div className="org-role">Hospitality &amp; Management</div>
+            <div className="org-tag">Core Team Member</div>
+          </div>
+        </div>
 
-        <div>
-          <p className="text-primary mb-sm" style={{ fontWeight: 600 }}>Hobbies</p>
-          <div className="flex flex-wrap gap-sm">
-            {["Dance", "Content Writing", "Poetry", "Cricket", "Nature Photography"].map((hobby, idx) => (
-              <span key={idx} className="badge">{hobby}</span>
+        <div className="hobby-label">Off the clock</div>
+
+        <div className="hobby-marquee" aria-hidden="true">
+          <div className="hobby-track">
+            {[...HOBBIES, ...HOBBIES].map((hobby, i) => (
+              <span key={i} className="hobby-item">{hobby}</span>
             ))}
           </div>
         </div>
+
+        <ul className="hobby-chips" aria-label="Hobbies">
+          {HOBBIES.map((hobby) => (
+            <li key={hobby} className="hobby-chip">{hobby}</li>
+          ))}
+        </ul>
       </div>
     </div>
   );
