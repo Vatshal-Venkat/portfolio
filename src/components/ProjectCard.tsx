@@ -26,6 +26,8 @@ export default function ProjectCard({
   index,
   category = "Featured Project",
 }: ProjectCardProps) {
+  const number = String(index + 1).padStart(2, "0");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -37,10 +39,15 @@ export default function ProjectCard({
       {/* Top Gradient Line */}
       <div className="card-top-accent" />
 
+      {/* Oversized watermark number */}
+      <span className="card-number" aria-hidden="true">
+        {number}
+      </span>
+
       {/* Main Minimal Card Content */}
       <div className="card-content">
         <div className="card-meta">
-          Project // 0{index + 1} • {category}
+          Project // {number} • {category}
         </div>
 
         <h3 className="card-title">
