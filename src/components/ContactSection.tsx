@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { FiFileText } from "react-icons/fi";
 import "./ContactSection.css";
 
 export default function ContactSection() {
@@ -118,8 +120,9 @@ export default function ContactSection() {
               rel="noopener noreferrer" 
               className="contact-social-circle"
               title="GitHub Profile"
+              aria-label="GitHub Profile"
             >
-              🐙
+              <FaGithub />
             </a>
             <a 
               href="https://linkedin.com/in/vatshal-venkat" 
@@ -127,17 +130,18 @@ export default function ContactSection() {
               rel="noopener noreferrer" 
               className="contact-social-circle"
               title="LinkedIn Profile"
+              aria-label="LinkedIn Profile"
             >
-              🔗
+              <FaLinkedinIn />
             </a>
             <a 
               href="/resume.pdf" 
               download
               className="contact-social-circle"
               title="Download PDF Resume"
-              style={{ fontSize: "1.15rem" }}
+              aria-label="Download PDF Resume"
             >
-              📄
+              <FiFileText />
             </a>
           </div>
         </div>
