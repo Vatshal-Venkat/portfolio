@@ -7,36 +7,37 @@ import ExperienceList from "@/components/ExperienceList";
 import SkillsSection from "@/components/SkillsSection";
 import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
+import SectionTitle from "@/components/SectionTitle";
 
 export default function Home() {
   return (
     <div className="portfolio-wrapper">
       <Hero />
       <AboutSection />
-      
-      
+
+
       <section id="skills" className="section container">
-        <h2 className="section-title">Part III. — Technical Skills</h2>
+        <SectionTitle part={3} label="Technical Skills" />
         <SkillsSection />
       </section>
-      
+
       <section id="experience" className="section container">
-        <h2 className="section-title">Part IV. — Work Experience</h2>
+        <SectionTitle part={4} label="Work Experience" />
         <ExperienceList />
       </section>
-      
+
       <section id="projects" className="section container">
-        <h2 className="section-title">Part V. — Projects</h2>
+        <SectionTitle part={5} label="Projects" />
         <ProjectsGrid />
       </section>
-      
+
       <section id="education" className="section container">
-        <h2 className="section-title">Part VI. — Education & Certifications</h2>
+        <SectionTitle part={6} label="Education & Certifications" />
         <EducationSection />
       </section>
 
       <section id="contact" className="section container">
-        <h2 className="section-title">Part VII. — Get In Touch</h2>
+        <SectionTitle part={7} label="Get In Touch" />
         <ContactSection />
       </section>
     </div>

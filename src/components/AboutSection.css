@@ -70,12 +70,32 @@
 .about-card-tagline {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   font-size: 0.75rem;
   letter-spacing: 0.25em;
   color: var(--accent-primary);
   text-transform: uppercase;
   font-weight: 700;
+}
+
+/* Matches the shared "Part" pill used by section titles */
+.about-tagline-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.85rem 0.38rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(158, 123, 102, 0.28);
+  background: rgba(158, 123, 102, 0.07);
+  font-family: monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+}
+
+.about-tagline-label {
+  color: var(--text-primary);
+  letter-spacing: 0.2em;
 }
 
 .about-tagline-dot {

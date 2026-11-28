@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { PROJECTS_DATA } from "@/lib/constants";
 import ProjectCard from "@/components/ProjectCard";
+import SectionTitle from "@/components/SectionTitle";
 
 export default function ProjectsPage() {
   return (
@@ -14,13 +15,7 @@ export default function ProjectsPage() {
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="mb-lg"
       >
-        <div className="section-title">
-          Part V. — Selected Work
-        </div>
-
-        <h1 className="text-gradient" style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", marginBottom: "1rem" }}>
-          Engineering & AI Projects
-        </h1>
+        <SectionTitle part={5} label="Engineering & AI Projects" as="h1" />
 
         <p className="text-secondary" style={{ maxWidth: "680px", fontSize: "1.1rem", lineHeight: 1.7 }}>
           A curated selection of production-grade AI applications, real-time voice intelligence, multimodal evaluation frameworks, and scalable web platforms. Select any card to explore its detailed technical architecture.

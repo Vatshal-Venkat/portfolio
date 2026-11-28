@@ -40,8 +40,11 @@ export default function AboutSection() {
             {/* Left Column: Objective Description */}
             <div className="about-card-details">
               <div className="about-card-tagline">
-                <span className="about-tagline-dot"></span>
-                Part II. — Career Objective
+                <span className="about-tagline-part">
+                  <span className="about-tagline-dot"></span>
+                  Part II.
+                </span>
+                <span className="about-tagline-label">Career Objective</span>
               </div>
               
               <p className="about-card-objective">

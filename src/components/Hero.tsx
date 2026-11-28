@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import "./Hero.css";
+import "./SectionTitle.css";
 
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
@@ -24,9 +25,12 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              <div className="hero-badge">
-                <span className="hero-badge-dot"></span>
-                System Core // Active
+              <div className="hero-part">
+                <span className="st-part">
+                  <span className="st-dot" aria-hidden />
+                  Part I.
+                </span>
+                <span className="hero-part-label">Introduction</span>
               </div>
             </motion.div>
             

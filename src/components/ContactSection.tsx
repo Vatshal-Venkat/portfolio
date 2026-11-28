@@ -3,16 +3,16 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { FiFileText, FiArrowUpRight, FiCopy, FiCheck, FiMail, FiMapPin, FiArrowRight } from "react-icons/fi";
+import { FiFileText, FiArrowUpRight, FiCopy, FiCheck, FiMail, FiMapPin, FiGlobe } from "react-icons/fi";
 import "./ContactSection.css";
 
 const EMAIL = "venkatvatshal@gmail.com";
 const MESSAGE_MAX = 1000;
 
 const CHANNELS = [
-  { href: "https://github.com/Vatshal-Venkat", label: "GitHub", handle: "@Vatshal-Venkat", icon: <FaGithub />, external: true },
-  { href: "https://linkedin.com/in/vatshal-venkat", label: "LinkedIn", handle: "in/vatshal-venkat", icon: <FaLinkedinIn />, external: true },
-  { href: "/resume.pdf", label: "Resume", handle: "Download PDF", icon: <FiFileText />, external: false },
+  { href: "https://github.com/Vatshal-Venkat", label: "GitHub", handle: "Code", icon: <FaGithub />, external: true },
+  { href: "https://linkedin.com/in/vatshal-venkat", label: "LinkedIn", handle: "Connect", icon: <FaLinkedinIn />, external: true },
+  { href: "/resume.pdf", label: "Resume", handle: "PDF", icon: <FiFileText />, external: false },
 ];
 
 function useIstTime() {
@@ -47,6 +47,7 @@ export default function ContactSection() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitTime, setSubmitTime] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
     setMounted(true);
@@ -60,19 +61,30 @@ export default function ContactSection() {
     }, 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!name || !email || !message) return;
+    if (!name || !email || !message || loading) return;
 
     setLoading(true);
+    setError("");
+    const company = (new FormData(e.currentTarget).get("company") as string) || "";
 
-    // Simulate API request
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, subject, message, company }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Could not send your message.");
+
       setSubmitted(true);
-      const now = new Date();
-      setSubmitTime(now.toLocaleString("en-US", { hour12: false }));
-    }, 1500);
+      setSubmitTime(new Date().toLocaleString("en-US", { hour12: false }));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send your message.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleReset = () => {
@@ -81,6 +93,7 @@ export default function ContactSection() {
     setSubject("");
     setMessage("");
     setSubmitted(false);
+    setError("");
   };
 
   const handleSpotlight = (e: React.MouseEvent<HTMLElement>) => {
@@ -115,12 +128,12 @@ export default function ContactSection() {
         </div>
 
         <h3 className="ct-title">
-          Let&apos;s construct the next <em>intelligence.</em>
+          Let&apos;s construct the <em>next intelligence.</em>
         </h3>
 
         <p className="ct-sub">
           Available for full-time engineering roles, AI consulting, RAG architectures, and custom LLM pipeline
-          development. Reach out directly or drop a message in the console.
+          development. Get in touch directly or use the secure message console.
         </p>
 
         {/* Email */}
@@ -130,7 +143,7 @@ export default function ContactSection() {
             <FiMail />
           </span>
           <span className="ct-email-body">
-            <span className="ct-label">Direct line</span>
+            <span className="ct-label">Direct Communication</span>
             <span className="ct-email-value">{EMAIL}</span>
           </span>
           <span className={`ct-copy ${copied ? "is-copied" : ""}`}>
@@ -144,8 +157,15 @@ export default function ContactSection() {
           <div className="ct-meta-item">
             <FiMapPin aria-hidden />
             <div>
-              <span className="ct-label">Based in</span>
+              <span className="ct-label">Operational Hub</span>
               <span className="ct-meta-value">Hyderabad, India</span>
+            </div>
+          </div>
+          <div className="ct-meta-item">
+            <FiGlobe aria-hidden />
+            <div>
+              <span className="ct-label">Mode</span>
+              <span className="ct-meta-value">Remote / Hybrid</span>
             </div>
           </div>
           <div className="ct-meta-item">
@@ -155,18 +175,11 @@ export default function ContactSection() {
               <span className="ct-meta-value">{istTime || "--:--"} IST</span>
             </div>
           </div>
-          <div className="ct-meta-item">
-            <span className="ct-mode" aria-hidden>⌁</span>
-            <div>
-              <span className="ct-label">Work mode</span>
-              <span className="ct-meta-value">Remote / Hybrid</span>
-            </div>
-          </div>
         </div>
 
         {/* Channels */}
         <div className="ct-channels">
-          <span className="ct-label">Elsewhere</span>
+          <span className="ct-label">External Channels</span>
           <div className="ct-channel-list">
             {CHANNELS.map((c) => (
               <a
@@ -202,15 +215,10 @@ export default function ContactSection() {
         <span className="ct-glow" aria-hidden />
 
         <div className="ct-console-bar">
-          <span className="ct-dots" aria-hidden>
-            <i />
-            <i />
-            <i />
-          </span>
           <span className="ct-console-file">{submitted ? "transmission.log" : "new_message.txt"}</span>
           <span className="ct-console-state">
-            <span className={`ct-state-dot ${loading ? "is-busy" : submitted ? "is-done" : ""}`} />
-            {loading ? "Sending" : submitted ? "Delivered" : "Ready"}
+            <span className={`ct-state-dot ${loading ? "is-busy" : submitted ? "is-done" : error ? "is-error" : ""}`} />
+            {loading ? "Sending" : submitted ? "Delivered" : error ? "Error" : "Ready"}
           </span>
         </div>
 
@@ -237,7 +245,7 @@ export default function ContactSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                     />
-                    <label htmlFor="name">Name</label>
+                    <label htmlFor="name">Name / Entity</label>
                     <span className="ct-line" aria-hidden />
                   </div>
 
@@ -251,7 +259,7 @@ export default function ContactSection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                     />
-                    <label htmlFor="email">Email</label>
+                    <label htmlFor="email">Email Address</label>
                     <span className="ct-line" aria-hidden />
                   </div>
                 </div>
@@ -265,7 +273,7 @@ export default function ContactSection() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                   />
-                  <label htmlFor="subject">Subject (optional)</label>
+                  <label htmlFor="subject">Subject / Purpose</label>
                   <span className="ct-line" aria-hidden />
                 </div>
 
@@ -279,27 +287,40 @@ export default function ContactSection() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                   />
-                  <label htmlFor="message">Your message</label>
+                  <label htmlFor="message">Message Payload</label>
                   <span className="ct-line" aria-hidden />
                   <span className="ct-counter">
                     {message.length}/{MESSAGE_MAX}
                   </span>
                 </div>
 
+                {/* Honeypot: hidden from people, bots fill it in */}
+                <input
+                  type="text"
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="ct-honeypot"
+                  aria-hidden="true"
+                />
+
                 <div className="ct-actions">
-                  <span className="ct-hint">
-                    <kbd>Enter</kbd> fields · replies within 24h
-                  </span>
+                  {error && (
+                    <span className="ct-error" role="alert">
+                      {error}{" "}
+                      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                    </span>
+                  )}
                   <button type="submit" disabled={loading} className="ct-submit">
                     {loading ? (
                       <>
-                        <span className="ct-spinner" /> Sending
+                        <span className="ct-spinner" /> Transmitting...
                       </>
                     ) : (
                       <>
-                        Send message
+                        Transmit Message
                         <span className="ct-submit-orb">
-                          <FiArrowRight />
+                          <FiArrowUpRight />
                         </span>
                       </>
                     )}
@@ -315,12 +336,17 @@ export default function ContactSection() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
               >
+                <div className="ct-term-head">
+                  <span>⚡ SECURE CONSOLE LOGS</span>
+                  <span>SYSTEM ACTIVE</span>
+                </div>
+
                 {[
-                  <>Initializing secure handshake... <span className="ct-ok">done</span></>,
-                  <>Packaging payload from &quot;{name}&quot; ({email})... <span className="ct-ok">done</span></>,
-                  <>Handing off to message dispatcher... <span className="ct-ok">done</span></>,
-                  <>STATUS <span className="ct-ok">200 OK</span></>,
-                  <>TIMESTAMP {submitTime}</>,
+                  <>Initializing secure handshake... Done.</>,
+                  <>Packaging payload from &quot;{name}&quot; ({email})... Done.</>,
+                  <>Handing off to message dispatcher... Done.</>,
+                  <>TRANSMISSION STATUS: <span className="ct-ok">200 OK</span></>,
+                  <>TIMESTAMP: {submitTime}</>,
                 ].map((line, i) => (
                   <motion.div
                     key={i}
@@ -340,11 +366,12 @@ export default function ContactSection() {
                   animate={{ opacity: 1 }}
                   transition={{ delay: 1.2 }}
                 >
-                  Thanks for reaching out, {name.split(" ")[0] || "friend"}. I&apos;ll get back to you shortly.
+                  Message transmitted successfully. Thank you for reaching out! I will review your package and follow up
+                  shortly.
                 </motion.p>
 
                 <button onClick={handleReset} className="ct-reset">
-                  <span>↺</span> New message
+                  <span>⚙</span> Open New Connection
                 </button>
               </motion.div>
             )}

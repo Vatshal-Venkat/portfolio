@@ -45,6 +45,24 @@
   gap: 8px;
 }
 
+/* "Part I." pill — shares .st-part / .st-dot with SectionTitle */
+.hero-part {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: var(--space-md);
+}
+
+.hero-part-label {
+  font-family: monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
 .hero-badge-dot {
   width: 6px;
   height: 6px;
